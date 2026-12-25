@@ -9,6 +9,10 @@ __pycache__/
 venv/
 env/
 
+# Python virtual environments
+.venv/
+my_environment/
+
 # Python build and packaging
 build/
 dist/
