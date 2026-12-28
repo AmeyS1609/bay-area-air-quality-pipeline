@@ -15,14 +15,14 @@ queries_ap = {"latitude":cordinates[0],"longitude":cordinates[1],"hourly":"pm2_5
 response_temp = requests.get(url=url_temp, params=queries_temp, timeout=10)
 response_aq = requests.get(url=url_aq, params=queries_ap,timeout=10)
 
-print(response_temp.status_code)
-print(response_aq.status_code)
+print("Temparature retrieval status code:",response_temp.status_code)
+print("Air Quality retrieval status code:",response_aq.status_code)
 
 data_temp = response_temp.json()
 data_aq = response_aq.json()
 
-print(json.dumps(data_temp,indent=2))
-print(json.dumps(data_aq,indent=2))
+print("Temparature data JSON as python object:",json.dumps(data_temp,indent=2))
+print("Air Quality data JSON as python object:",json.dumps(data_aq,indent=2))
 
 hourly_timestamps_temp = data_temp["hourly"]["time"]
 hourly_temparature = data_temp["hourly"]["temperature_2m"]
